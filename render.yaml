@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: book-library-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: book-library-api.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://book-library-api.onrender.com
+      - key: DATABASE_URL
+        sync: false
